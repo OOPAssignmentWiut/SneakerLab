@@ -1,0 +1,13 @@
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Java compiled files
+out/
+target/
+*.class
+
+# Operating system files
+.DS_Store
+Thumbs.db
