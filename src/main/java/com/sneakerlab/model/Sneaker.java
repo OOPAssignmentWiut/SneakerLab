@@ -57,5 +57,7 @@ public abstract class Sneaker {
         System.out.println("Colour: " + colour);
         System.out.printf("Base price: $%.2f%n", basePrice);
         System.out.println("Description: " + getDescription());
+
+        System.out.println("Adding some changes");
     }
 }
