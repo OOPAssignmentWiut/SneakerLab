@@ -22,5 +22,34 @@ public class Main {
         System.out.println("Surface: " + runningSneaker.getRunningSurface());
         System.out.println("Cushioning: " + runningSneaker.getCushioningLevel());
         System.out.println("Description: " + runningSneaker.getDescription());
+
+
+        // =================================
+// BASKETBALL SNEAKER TEST (OUR CLASS)
+// =================================
+
+        BasketballSneaker basketballSneaker = new BasketballSneaker(
+                "Nike",
+                "LeBron 21",
+                "EU 40",
+                "Red",
+                180.0,
+                CourtSurface.INDOOR,
+                AnkleSupport.HIGH,
+                TractionLevel.HIGH
+        );
+
+        // Display basketball sneaker information.
+        System.out.println("\n===== BASKETBALL SNEAKER =====");
+        System.out.println("Type: " + basketballSneaker.getSneakerType());
+        System.out.println("Brand: " + basketballSneaker.getBrand());
+        System.out.println("Model: " + basketballSneaker.getModel());
+        System.out.println("Price: $" + basketballSneaker.getBasePrice());
+        System.out.println("Court: " + basketballSneaker.getCourtSurface());
+        System.out.println("Ankle support: " + basketballSneaker.getAnkleSupport());
+        System.out.println("Traction: " + basketballSneaker.getTractionLevel());
+        System.out.println("Description: " + basketballSneaker.getDescription());
     }
 }
+
+
