@@ -8,12 +8,37 @@ public abstract class Sneaker {
     private String colour;
     private double basePrice;
 
-    public Sneaker(String brand, String model, String size,
-                   String colour, double basePrice) {
-        this.brand = brand;
-        this.model = model;
-        this.size = size;
-        this.colour = colour;
+    public Sneaker(
+            String brand,
+            String model,
+            String size,
+            String colour,
+            double basePrice) {
+
+        if (brand == null || brand.isBlank()) {
+            throw new IllegalArgumentException("Brand can not be empty.");
+        }
+
+        if (model == null || model.isBlank()) {
+            throw new IllegalArgumentException("Model can not be empty.");
+        }
+
+        if (size == null || size.isBlank()) {
+            throw new IllegalArgumentException("Size can not be empty.");
+        }
+
+        if (colour == null || colour.isBlank()) {
+            throw new IllegalArgumentException("Colour can not be empty.");
+        }
+
+        if (basePrice <= 0 || Double.isNaN(basePrice) || Double.isInfinite(basePrice)) {
+            throw new IllegalArgumentException("Base price must be a valid positive number.");
+        }
+
+        this.brand = brand.trim();
+        this.model = model.trim();
+        this.size = size.trim();
+        this.colour = colour.trim();
         this.basePrice = basePrice;
     }
 
@@ -38,24 +63,22 @@ public abstract class Sneaker {
     }
 
     public void setSize(String size) {
-        this.size = size;
+        if (size == null || size.isBlank()) {
+            throw new IllegalArgumentException("Size can not be empty.");
+        }
+
+        this.size = size.trim();
     }
 
     public void setColour(String colour) {
-        this.colour = colour;
+        if (colour == null || colour.isBlank()) {
+            throw new IllegalArgumentException("Colour can not be empty.");
+        }
+
+        this.colour = colour.trim();
     }
 
     public abstract String getSneakerType();
 
     public abstract String getDescription();
-
-    public void displayDetails() {
-        System.out.println("Brand: " + brand);
-        System.out.println("Model: " + model);
-        System.out.println("Type: " + getSneakerType());
-        System.out.println("Size: " + size);
-        System.out.println("Colour: " + colour);
-        System.out.printf("Base price: $%.2f%n", basePrice);
-        System.out.println("Description: " + getDescription());
-    }
 }
