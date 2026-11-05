@@ -24,9 +24,9 @@ public class Main {
         System.out.println("Description: " + runningSneaker.getDescription());
 
 
-        // =================================
-// BASKETBALL SNEAKER TEST (OUR CLASS)
-// =================================
+
+// BASKETBALL SNEAKER
+
 
         BasketballSneaker basketballSneaker = new BasketballSneaker(
                 "Nike",
@@ -39,7 +39,7 @@ public class Main {
                 TractionLevel.HIGH
         );
 
-        // Display basketball sneaker information.
+
         System.out.println("\n===== BASKETBALL SNEAKER =====");
         System.out.println("Type: " + basketballSneaker.getSneakerType());
         System.out.println("Brand: " + basketballSneaker.getBrand());

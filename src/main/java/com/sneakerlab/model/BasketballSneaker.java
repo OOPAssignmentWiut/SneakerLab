@@ -2,12 +2,10 @@ package com.sneakerlab.model;
 
 public class BasketballSneaker extends Sneaker {
 
-    // Basketball-specific attributes.
     private CourtSurface courtSurface;
     private AnkleSupport ankleSupport;
     private TractionLevel tractionLevel;
 
-    // Constructor initializes common and basketball-specific attributes.
     public BasketballSneaker(
             String brand,
             String model,
@@ -18,10 +16,10 @@ public class BasketballSneaker extends Sneaker {
             AnkleSupport ankleSupport,
             TractionLevel tractionLevel) {
 
-        // Initialize the shared attributes from the parent class.
+
         super(brand, model, size, colour, basePrice);
 
-        // Check that basketball-specific attributes are not null.
+
         if (courtSurface == null) {
             throw new IllegalArgumentException("Court surface cannot be null.");
         }
@@ -34,13 +32,13 @@ public class BasketballSneaker extends Sneaker {
             throw new IllegalArgumentException("Traction level cannot be null.");
         }
 
-        // Store the validated values.
+
         this.courtSurface = courtSurface;
         this.ankleSupport = ankleSupport;
         this.tractionLevel = tractionLevel;
     }
 
-    // Getters provide access to private attributes.
+
     public CourtSurface getCourtSurface() {
         return courtSurface;
     }
@@ -53,13 +51,13 @@ public class BasketballSneaker extends Sneaker {
         return tractionLevel;
     }
 
-    // Defines the sneaker type.
+
     @Override
     public String getSneakerType() {
         return "Basketball";
     }
 
-    // Creates a description using basketball-specific attributes.
+
     @Override
     public String getDescription() {
         return "Basketball sneaker designed for " +
