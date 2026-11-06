@@ -5,6 +5,7 @@ import com.sneakerlab.model.*;
 public class Main {
     public static void main(String[] args) {
 
+        // RunningSneaker usage
         RunningSneaker runningSneaker = new RunningSneaker(
                 "Nike",
                 "Pegasus",
@@ -15,6 +16,7 @@ public class Main {
                 CushioningLevel.HIGH
         );
 
+        System.out.println("\n===== Running Sneaker =====");
         System.out.println("Type: " + runningSneaker.getSneakerType());
         System.out.println("Brand: " + runningSneaker.getBrand());
         System.out.println("Model: " + runningSneaker.getModel());
@@ -25,9 +27,7 @@ public class Main {
 
 
 
-// BASKETBALL SNEAKER
-
-
+        // BasketballSneaker usage
         BasketballSneaker basketballSneaker = new BasketballSneaker(
                 "Nike",
                 "LeBron 21",
@@ -40,7 +40,7 @@ public class Main {
         );
 
 
-        System.out.println("\n===== BASKETBALL SNEAKER =====");
+        System.out.println("\n===== Basketball Sneaker =====");
         System.out.println("Type: " + basketballSneaker.getSneakerType());
         System.out.println("Brand: " + basketballSneaker.getBrand());
         System.out.println("Model: " + basketballSneaker.getModel());
@@ -49,7 +49,25 @@ public class Main {
         System.out.println("Ankle support: " + basketballSneaker.getAnkleSupport());
         System.out.println("Traction: " + basketballSneaker.getTractionLevel());
         System.out.println("Description: " + basketballSneaker.getDescription());
+
+        // LifestyleSneaker usage
+        LifestyleSneaker lifestyleSneaker = new LifestyleSneaker(
+                "Adidas",
+                "Samba OG",
+                "EU 39",
+                "White",
+                110.0,
+                LifestyleCategory.CLASSIC,
+                UsageOccasion.EVERYDAY
+        );
+
+        System.out.println("\n===== Lifestyle Sneaker =====");
+        System.out.println("Type: " + lifestyleSneaker.getSneakerType());
+        System.out.println("Brand: " + lifestyleSneaker.getBrand());
+        System.out.println("Model: " + lifestyleSneaker.getModel());
+        System.out.println("Price: $" + lifestyleSneaker.getBasePrice());
+        System.out.println("Category: " + lifestyleSneaker.getLifestyleCategory());
+        System.out.println("Usage: " + lifestyleSneaker.getUsageOccasion());
+        System.out.println("Description: " + lifestyleSneaker.getDescription());
     }
 }
-
-
