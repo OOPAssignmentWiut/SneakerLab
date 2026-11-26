@@ -1,73 +1,113 @@
+
 package com.sneakerlab;
 
+import com.sneakerlab.factory.*;
 import com.sneakerlab.model.*;
 
 public class Main {
+
     public static void main(String[] args) {
 
-        // RunningSneaker usage
-        RunningSneaker runningSneaker = new RunningSneaker(
-                "Nike",
-                "Pegasus",
-                "EU 40",
-                "Black",
-                120.0,
-                RunningSurface.ROAD,
-                CushioningLevel.HIGH
-        );
+        // Demonstrating how to create different sneaker types through Factory Method.
+        Sneaker runningSneaker = createSneaker(1);
+        displaySneaker(runningSneaker);
 
-        System.out.println("\n===== Running Sneaker =====");
-        System.out.println("Type: " + runningSneaker.getSneakerType());
-        System.out.println("Brand: " + runningSneaker.getBrand());
-        System.out.println("Model: " + runningSneaker.getModel());
-        System.out.println("Price: $" + runningSneaker.getBasePrice());
-        System.out.println("Surface: " + runningSneaker.getRunningSurface());
-        System.out.println("Cushioning: " + runningSneaker.getCushioningLevel());
-        System.out.println("Description: " + runningSneaker.getDescription());
+        Sneaker basketballSneaker = createSneaker(2);
+        displaySneaker(basketballSneaker);
 
+        Sneaker lifestyleSneaker = createSneaker(3);
+        displaySneaker(lifestyleSneaker);
+    }
 
+    /*
+     * FACTORY METHOD DESIGN PATTERN
+     *
+     * Purpose:
+     * The Factory Method pattern separates object creation from the code
+     * that uses those objects.
+     *
+     * Instead of directly constructing RunningSneaker, BasketballSneaker
+     * or LifestyleSneaker here, we select the appropriate factory.
+     * Each concrete factory is responsible for creating its corresponding
+     * sneaker object.
+     *
+     * Why is this useful?
+     * It keeps sneaker construction out of the ordering workflow.
+     * If we introduce new sneaker types or change their construction
+     * requirements, we can add or modify concrete factories without
+     * putting all their construction details into the ordering code.
+     *
+     * Future use:
+     * The console UI will collect the customer's sneaker selection and
+     * details. The ordering service can then select the appropriate
+     * factory and receive the created object as a Sneaker.
+     *
+     * This method currently demonstrates that workflow using sample data.
+     */
+    private static Sneaker createSneaker(int choice) {
 
-        // BasketballSneaker usage
-        BasketballSneaker basketballSneaker = new BasketballSneaker(
-                "Nike",
-                "LeBron 21",
-                "EU 40",
-                "Red",
-                180.0,
-                CourtSurface.INDOOR,
-                AnkleSupport.HIGH,
-                TractionLevel.HIGH
-        );
+        SneakerFactory factory;
 
+        switch (choice) {
 
-        System.out.println("\n===== Basketball Sneaker =====");
-        System.out.println("Type: " + basketballSneaker.getSneakerType());
-        System.out.println("Brand: " + basketballSneaker.getBrand());
-        System.out.println("Model: " + basketballSneaker.getModel());
-        System.out.println("Price: $" + basketballSneaker.getBasePrice());
-        System.out.println("Court: " + basketballSneaker.getCourtSurface());
-        System.out.println("Ankle support: " + basketballSneaker.getAnkleSupport());
-        System.out.println("Traction: " + basketballSneaker.getTractionLevel());
-        System.out.println("Description: " + basketballSneaker.getDescription());
+            case 1:
+                factory = new RunningSneakerFactory(
+                        "Nike",
+                        "Pegasus",
+                        "EU 40",
+                        "Black",
+                        120.0,
+                        RunningSurface.ROAD,
+                        CushioningLevel.HIGH
+                );
+                break;
 
-        // LifestyleSneaker usage
-        LifestyleSneaker lifestyleSneaker = new LifestyleSneaker(
-                "Adidas",
-                "Samba OG",
-                "EU 39",
-                "White",
-                110.0,
-                LifestyleCategory.CLASSIC,
-                UsageOccasion.EVERYDAY
-        );
+            case 2:
+                factory = new BasketballSneakerFactory(
+                        "Nike",
+                        "LeBron 21",
+                        "EU 40",
+                        "Red",
+                        180.0,
+                        CourtSurface.INDOOR,
+                        AnkleSupport.HIGH,
+                        TractionLevel.HIGH
+                );
+                break;
 
-        System.out.println("\n===== Lifestyle Sneaker =====");
-        System.out.println("Type: " + lifestyleSneaker.getSneakerType());
-        System.out.println("Brand: " + lifestyleSneaker.getBrand());
-        System.out.println("Model: " + lifestyleSneaker.getModel());
-        System.out.println("Price: $" + lifestyleSneaker.getBasePrice());
-        System.out.println("Category: " + lifestyleSneaker.getLifestyleCategory());
-        System.out.println("Usage: " + lifestyleSneaker.getUsageOccasion());
-        System.out.println("Description: " + lifestyleSneaker.getDescription());
+            case 3:
+                factory = new LifestyleSneakerFactory(
+                        "Adidas",
+                        "Samba OG",
+                        "EU 39",
+                        "White",
+                        110.0,
+                        LifestyleCategory.CLASSIC,
+                        UsageOccasion.EVERYDAY
+                );
+                break;
+
+            default:
+                throw new IllegalArgumentException(
+                        "Invalid sneaker selection. Please choose 1, 2 or 3."
+                );
+        }
+
+        // The selected factory creates the sneaker.
+        // We receive it through the common abstract Sneaker type.
+        return factory.createSneaker();
+    }
+
+    // Displays properties shared by all sneaker types.
+    private static void displaySneaker(Sneaker sneaker) {
+
+        System.out.println("\n===== " + sneaker.getSneakerType() + " Sneaker =====");
+        System.out.println("Type: " + sneaker.getSneakerType());
+        System.out.println("Brand: " + sneaker.getBrand());
+        System.out.println("Model: " + sneaker.getModel());
+        System.out.println("Size: " + sneaker.getSize());
+        System.out.println("Colour: " + sneaker.getColour());
+        System.out.println("Price: $" + sneaker.getBasePrice());
+        System.out.println("Description: " + sneaker.getDescription());
     }
 }
