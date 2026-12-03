@@ -1,6 +1,6 @@
 package com.sneakerlab.model;
 
-public abstract class Sneaker {
+public abstract class Sneaker implements SneakerComponent {
 
     private String brand;
     private String model;
@@ -59,6 +59,11 @@ public abstract class Sneaker {
     }
 
     public double getBasePrice() {
+        return basePrice;
+    }
+
+    @Override
+    public double getPrice() {
         return basePrice;
     }
 

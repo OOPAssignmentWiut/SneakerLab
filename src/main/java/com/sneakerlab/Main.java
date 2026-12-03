@@ -3,12 +3,14 @@ package com.sneakerlab;
 
 import com.sneakerlab.factory.*;
 import com.sneakerlab.model.*;
+import com.sneakerlab.customization.*;
+import com.sneakerlab.command.*;
 
 public class Main {
 
     public static void main(String[] args) {
 
-        // Demonstrating how to create different sneaker types through Factory Method.
+        // Demonstrating how to create different sneaker types through FACTORY METHOD.
         Sneaker runningSneaker = createSneaker(1);
         displaySneaker(runningSneaker);
 
@@ -17,6 +19,82 @@ public class Main {
 
         Sneaker lifestyleSneaker = createSneaker(3);
         displaySneaker(lifestyleSneaker);
+
+
+        // Demonstrating the DECORATOR DESIGN PATTERN.
+        System.out.println("\nDECORATOR PATTERN DEMONSTRATION");
+
+        SneakerComponent customizedSneaker = runningSneaker;
+
+        System.out.println("\nOriginal price: $" + customizedSneaker.getPrice());
+
+        customizedSneaker = new PremiumLaces(customizedSneaker);
+        System.out.println("After adding premium laces: $" + customizedSneaker.getPrice());
+
+        customizedSneaker = new CushionedInsole(customizedSneaker);
+        System.out.println("After adding cushioned insole: $" + customizedSneaker.getPrice());
+
+        customizedSneaker = new WaterproofCoating(customizedSneaker);
+        System.out.println("After adding waterproof coating: $" + customizedSneaker.getPrice());
+
+        System.out.println("\nFinal description: " + customizedSneaker.getDescription());
+        System.out.println("Original sneaker price after customisation: $" + runningSneaker.getPrice());
+
+
+        // Demonstrating the COMMAND DESIGN PATTERN.
+        System.out.println("\nCOMMAND PATTERN DEMONSTRATION");
+
+        Sneaker commandSneaker = createSneaker(1);
+
+        CustomizationSession session = new CustomizationSession(commandSneaker);
+        UndoManager undoManager = new UndoManager();
+
+        System.out.println("\nAdding premium laces:");
+        undoManager.executeCommand(
+                new AddCustomizationCommand(session, PremiumLaces::new));
+
+        System.out.println("Price: $" + session.getCurrentSneaker().getPrice());
+        System.out.println("Description: " + session.getCurrentSneaker().getDescription());
+
+        System.out.println("\nAdding cushioned insoles:");
+        undoManager.executeCommand(
+                new AddCustomizationCommand(session, CushionedInsole::new));
+
+        System.out.println("Price: $" + session.getCurrentSneaker().getPrice());
+        System.out.println("Description: " + session.getCurrentSneaker().getDescription());
+
+        System.out.println("\nAdding waterproof coating:");
+        undoManager.executeCommand(
+                new AddCustomizationCommand(session, WaterproofCoating::new));
+
+        System.out.println("Price: $" + session.getCurrentSneaker().getPrice());
+        System.out.println("Description: " + session.getCurrentSneaker().getDescription());
+
+        System.out.println("\nUndoing last customization:");
+        undoManager.undoLastCommand();
+
+        System.out.println("Price: $" + session.getCurrentSneaker().getPrice());
+        System.out.println("Description: " + session.getCurrentSneaker().getDescription());
+
+        System.out.println("\nUndoing last customization:");
+        undoManager.undoLastCommand();
+
+        System.out.println("Price: $" + session.getCurrentSneaker().getPrice());
+        System.out.println("Description: " + session.getCurrentSneaker().getDescription());
+
+        System.out.println("\nUndoing last customization:");
+        undoManager.undoLastCommand();
+
+        System.out.println("Price: $" + session.getCurrentSneaker().getPrice());
+        System.out.println("Description: " + session.getCurrentSneaker().getDescription());
+
+        System.out.println("\nTrying to undo with empty command history:");
+        boolean undone = undoManager.undoLastCommand();
+
+        if (!undone) {
+            System.out.println("Nothing to undo. Command history is empty.");
+        }
+
     }
 
     /*
