@@ -2,15 +2,17 @@ package com.sneakerlab.customization;
 
 import com.sneakerlab.model.SneakerComponent;
 
-import java.util.Objects;
-
 public class CustomizationSession {
 
     private SneakerComponent currentSneaker;
 
     public CustomizationSession(SneakerComponent startingSneaker) {
-        this.currentSneaker = Objects.requireNonNull(
-                startingSneaker, "A customisation session must start with a sneaker");
+        if (startingSneaker == null) {
+            throw new IllegalArgumentException(
+                    "A customisation session must start with a sneaker.");
+        }
+
+        this.currentSneaker = startingSneaker;
     }
 
     public SneakerComponent getCurrentSneaker() {
@@ -18,12 +20,20 @@ public class CustomizationSession {
     }
 
     public void applyCustomization(SneakerComponent customizedSneaker) {
-        this.currentSneaker = Objects.requireNonNull(
-                customizedSneaker, "Customised sneaker cannot be null");
+        if (customizedSneaker == null) {
+            throw new IllegalArgumentException(
+                    "Customised sneaker cannot be null.");
+        }
+
+        this.currentSneaker = customizedSneaker;
     }
 
     public void restore(SneakerComponent previousSneaker) {
-        this.currentSneaker = Objects.requireNonNull(
-                previousSneaker, "Cannot restore a null sneaker");
+        if (previousSneaker == null) {
+            throw new IllegalArgumentException(
+                    "Cannot restore a null sneaker.");
+        }
+
+        this.currentSneaker = previousSneaker;
     }
 }

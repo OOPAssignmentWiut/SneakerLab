@@ -1,10 +1,16 @@
-package com.sneakerlab.model;
+package com.sneakerlab.customization;
+
+import com.sneakerlab.model.SneakerComponent;
 
 public abstract class SneakerDecorator implements SneakerComponent {
 
     protected SneakerComponent sneaker;
 
     public SneakerDecorator(SneakerComponent sneaker) {
+        if (sneaker == null) {
+            throw new IllegalArgumentException("Sneaker cannot be null.");
+        }
+
         this.sneaker = sneaker;
     }
 
